@@ -45,7 +45,7 @@ logs, and traceability for B2B e-commerce and SAP data sync scenarios.
 ## Getting started
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 npm run dev
 ```
 
