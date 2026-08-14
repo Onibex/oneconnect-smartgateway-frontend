@@ -18,12 +18,31 @@ complying with each package's license.
 ## ⚠️ Commercial dependency: @mui/x-data-grid-pro
 
 `@mui/x-data-grid-pro` is **not** open source. It is commercial software
-licensed directly by MUI (Material-UI SAS) under the MUI X commercial EULA.
-Using it beyond MUI's evaluation/trial terms requires your own MUI X Pro (or
-Premium) license, billed per concurrent developer working on the front-end.
-This is entirely separate from, and not covered by, Onibex's license for this
-repository. See <https://mui.com/x/introduction/licensing/> and the license
-bundled with the package (`node_modules/@mui/x-data-grid-pro/LICENSE`).
+licensed directly by MUI (Material-UI SAS) under the MUI X End User License
+Agreement (EULA). Onibex does not bundle or redistribute it: `npm install`
+fetches it from MUI's own npm registry, under your own relationship with MUI
+— it is not sublicensed through Onibex, and this repository's license does
+not cover it. See <https://mui.com/x/introduction/licensing/> and the MUI X
+EULA at <https://mui.com/legal/mui-x-eula/>.
+
+Two clauses matter in practice:
+
+- **Per-developer, not per-deployment (EULA Art. 7.1).** A license is
+  required for every developer who works on the front-end code of a project
+  that incorporates the software, "regardless of whether they use it
+  directly or indirectly" — independent of whether the project itself is
+  open source, source-available, or how it's licensed downstream. If your
+  team modifies OneConnect's front-end, this applies to your developers, not
+  just to whoever deploys it.
+- **Evaluation window doesn't track Onibex's trial (EULA Art. 6).** MUI's
+  free evaluation is 30 days and **non-production only** (development,
+  testing, bug reproduction). It runs on its own clock, separate from the
+  32-day PolyForm Free Trial in [LICENSE.md](LICENSE.md). Running OneConnect
+  against real/production data during the Onibex trial can fall outside
+  MUI's evaluation terms even while still inside Onibex's.
+- Without a valid key, the component renders with a watermark and a console
+  warning but keeps working — end users are not blocked. No MUI X license
+  key is stored anywhere in this repository.
 
 ## Dependencies and their licenses
 
