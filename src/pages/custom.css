@@ -1,0 +1,150 @@
+.customCard {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.customCard2-light {
+  margin-top: 20px;
+  border-radius: 25px;
+  box-shadow: 0px 5px 15px 5px rgba(5, 5, 5, 0.05);
+  border-color: white;
+}
+
+.customCard2-dark {
+  margin-top: 20px;
+  border-radius: 25px;
+  box-shadow: 0px 5px 15px 5px rgba(5, 5, 5, 0.05);
+  background-color: #111827;
+  border-color: #111827;
+}
+
+.customCard2-light > img{
+  margin-top: 32px;
+  margin-bottom: 20px;
+  margin-left: 23px;
+  margin-right: 4px;
+  min-width: 99px;
+  min-height: 99px;
+  max-width: 99px;
+  max-height: 99px;
+}
+
+.customCard2-dark > img{
+  margin-top: 32px;
+  margin-bottom: 20px;
+  margin-left: 23px;
+  margin-right: 4px;
+  min-width: 99px;
+  min-height: 99px;
+  max-width: 99px;
+  max-height: 99px;
+}
+
+.customCard2-light > div {
+  margin-top: 15px;
+  display: block;
+  position: relative;
+}
+
+.customCard2-dark > div {
+  margin-top: 15px;
+  display: block;
+  position: relative;
+}
+
+.titulo-card-light {
+  text-align: center;
+  position: relative;
+  font-size: 1rem;
+}
+
+.titulo-card-dark {
+  color: white;
+  text-align: center;
+  position: relative;
+  font-size: 1rem;
+}
+
+.valor-card-light {
+  text-align: center;
+  position: relative;
+  font-weight: 600;
+  font-size: 1.5rem;
+  top: -15px;
+}
+
+.valor-card-dark {
+  color: white;
+  text-align: center;
+  position: relative;
+  font-weight: 600;
+  font-size: 1.5rem;
+  top: -15px;
+}
+
+/* Estilos BASE para que queden idénticos en tamaño y forma */
+.pending-status-div,
+.active-status-div,
+.inactive-status-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 110px;        /* Ancho fijo: se ven uniformes */
+  height: 34px;        /* Alto fijo: estilo botón/pill */
+  border-radius: 20px; /* Bordes redondeados */
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: capitalize; /* Pone la primera letra mayúscula */
+}
+
+/* Colores Específicos */
+.pending-status-div {
+  color: #208299;
+  background-color: #c7e0e5;
+}
+
+.active-status-div {
+  color: #1f8d67;
+  background-color: #aed59c;
+}
+
+.inactive-status-div {
+  color: #e66b29;
+  background-color: #fdc6A9;
+}
+
+.online-mode-div {
+  color: #1f8d67;
+  background-color: #aed59c;
+  border-radius: 15px;
+  text-align: center;  
+  height: 35px;
+  padding: 6px; 
+}
+
+.offline-mode-div {
+  color: #3d3d3d;
+  background-color: #7d7d7d;
+  border-radius: 15px;
+  text-align: center; 
+  height: 35px;
+  padding: 6px; 
+}
+
+.general-title{
+  
+top: 86px;
+left: 242px;
+width: 98px;
+height: 26px;
+
+text-align: left;
+font: normal normal bold 20px/26px Roboto;
+letter-spacing: 0px;
+color: #101726;
+opacity: 1;
+}
+
+.linechart {
+  overflow: visible; 
+}

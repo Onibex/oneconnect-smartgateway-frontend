@@ -1,0 +1,20 @@
+services:
+
+  app:
+    build: .
+    container_name: oneconnect-frontend
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:9000
+      NEXT_PUBLIC_AUTH_PATH_API_BASE: /auth/api/v1
+      NEXT_PUBLIC_WORKSPACE_PATH_API_BASE: /builder/api/v1
+      NEXT_PUBLIC_WORKSPACE_ID_PATH_API_BASE: /metrics
+      NEXT_PUBLIC_LOGS_PATH_API_BASE: /logs/controller-logs
+      NEXT_PUBLIC_SMTP_ENABLED: "true"
+      NEXT_PUBLIC_ENABLE_WORKSPACE_CREATION: "true"
+      NEXT_PUBLIC_LICENSEMANAGER_PATH_API_BASE: /licensemanager/api/v1
+      NEXT_PUBLIC_KRM_PATH_API: /kafkarowmetric
+      NEXT_PUBLIC_DSH_SNAPSHOTS_PATH_API: /datasynchubsnapshot
+      NEXT_PUBLIC_DSH_LICENSE_PATH_API: /datasync-licenses
+      NEXT_PUBLIC_CONNECTOR_LICENSE_PATH_API: /connector-licenses
+    ports:
+      - 3000:5050

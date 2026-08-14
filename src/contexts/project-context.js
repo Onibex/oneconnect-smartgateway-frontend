@@ -1,0 +1,218 @@
+import {
+  createContext,
+  useEffect,
+  useReducer
+} from 'react';
+import PropTypes from 'prop-types';
+
+const initialState = {
+  // isAuthenticated: true,
+  isAuthenticated: false,
+  isInitialized: false,
+  user: null
+};
+
+const handlers = {
+  INITIALIZE: (state, action) => {
+    const { isAuthenticated, user } = action.payload;
+
+    return {
+      ...state,
+      isAuthenticated,
+      isInitialized: true,
+      user
+    };
+  },
+  LOGIN: (state, action) => {
+    const { user } = action.payload;
+
+    return {
+      ...state,
+      isAuthenticated: true,
+      user
+    };
+  },
+  LOGOUT: (state) => ({
+    ...state,
+    isAuthenticated: false,
+    user: null,
+  }),
+  REGISTER: (state) => ({ ...state }),
+  VERIFY_CODE: (state) => ({ ...state }),
+  RESEND_CODE: (state) => ({ ...state }),
+  PASSWORD_RECOVERY: (state) => ({ ...state }),
+  PASSWORD_RESET: (state) => ({ ...state })
+};
+
+const reducer = (state, action) => (handlers[action.type]
+  ? handlers[action.type](state, action)
+  : state);
+
+export const AuthContext = createContext({
+  ...initialState,
+  platform: 'ServiGo',
+  login: () => Promise.resolve(),
+  logout: () => Promise.resolve(),
+  register: () => Promise.resolve(),
+  register_driver: () => Promise.resolve(),
+  verifyCode: () => Promise.resolve(),
+  resendCode: () => Promise.resolve(),
+  passwordRecovery: () => Promise.resolve(),
+  passwordReset: () => Promise.resolve(),
+  sendToken: () => Promise.resolve()
+});
+
+export const AuthProvider = (props) => {
+  const { children } = props;
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  useEffect(() => {
+    const initialize = async () => {
+      try {
+        const user = await Auth.currentAuthenticatedUser();
+
+        // Here you should extract the complete user profile to make it
+        // available in your entire app.
+        // The auth state only provides basic information.
+
+        dispatch({
+          type: 'INITIALIZE',
+          payload: {
+            isAuthenticated: true,
+            user: {
+              id: user.sub,
+              avatar: '/static/mock-images/avatars/avatar-anika_visser.png',
+              email: user.attributes.email,
+              name: 'Anika Visser',
+              plan: 'Premium'
+            }
+          }
+        });
+      } catch (error) {
+        dispatch({
+          type: 'INITIALIZE',
+          payload: {
+            isAuthenticated: false,
+            user: null
+          }
+        });
+      }
+    };
+
+    initialize();
+  }, []);
+
+  const login = async (email, password) => {
+    const user = await Auth.signIn(email, password);
+
+    if (user.challengeName) {
+      console.error(`Unable to login, because challenge "${user.challengeName}" is mandated and we did not handle this case.`);
+      return;
+    }
+
+    dispatch({
+      type: 'LOGIN',
+      payload: {
+        user: {
+          id: user.attributes.sub,
+          avatar: '/static/mock-images/avatars/avatar-anika_visser.png',
+          email: user.attributes.email,
+          name: 'Anika Visser',
+          plan: 'Premium'
+        }
+      }
+    });
+  };
+
+  const logout = async () => {
+    await Auth.signOut();
+    dispatch({
+      type: 'LOGOUT'
+    });
+  };
+
+  const register = async (email, password, phone_number) => {
+    await Auth.signUp({
+      username: email,
+      password,
+      phone_number,
+      attributes: { email, phone_number },
+    });
+    dispatch({
+      type: "REGISTER",
+    });
+  };
+
+  const register_driver = async (rfc, password, phone_number) => {
+    await Auth.signUp({
+      username: rfc,
+      password,
+      phone_number,
+      attributes: { email: rfc + '@onibex.com', phone_number },
+    });
+    dispatch({
+      type: "REGISTER",
+    });
+  };
+
+  const verifyCode = async (username, code) => {
+    await Auth.confirmSignUp(username, code);
+    dispatch({
+      type: 'VERIFY_CODE'
+    });
+  };
+
+  const resendCode = async (username) => {
+    await Auth.resendSignUp(username);
+    dispatch({
+      type: 'RESEND_CODE'
+    });
+  };
+
+  const passwordRecovery = async (username) => {
+    await Auth.forgotPassword(username);
+    dispatch({
+      type: 'PASSWORD_RECOVERY'
+    });
+  };
+
+  const passwordReset = async (username, code, newPassword) => {
+    await Auth.forgotPasswordSubmit(username, code, newPassword);
+    dispatch({
+      type: 'PASSWORD_RESET'
+    });
+  };
+
+  const sendToken = async (username, code, newPassword) => {
+    await Auth.forgotPassword(username);
+    dispatch({
+      type: 'PASSWORD_RECOVERY'
+    });
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{
+        ...state,
+        platform: 'ServiGo',
+        login,
+        logout,
+        register,
+        register_driver,
+        verifyCode,
+        resendCode,
+        passwordRecovery,
+        passwordReset,
+        sendToken
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired
+};
+
+export const AuthConsumer = AuthContext.Consumer;

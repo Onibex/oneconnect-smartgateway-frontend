@@ -1,0 +1,107 @@
+import { useEffect } from 'react';
+import Head from 'next/head';
+import Router from 'next/router';
+import { Toaster } from 'react-hot-toast';
+import { Provider as ReduxProvider } from 'react-redux';
+import nProgress from 'nprogress';
+import { CacheProvider } from '@emotion/react';
+import { ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { SplashScreen } from '../components/splash-screen';
+import {
+  SettingsConsumer,
+  SettingsProvider,
+} from '../contexts/settings-context';
+import {
+  AuthConsumer,
+  AuthProvider
+} from '../contexts/project-context';
+import { gtmConfig } from '../config';
+import { gtm } from '../lib/gtm';
+import '../lib/axios';
+import { store } from '../store';
+import { createTheme } from '../theme';
+import { createEmotionCache } from '../utils/create-emotion-cache';
+import '../i18n';
+import { useSettings } from '../hooks/use-settings';
+import { useState } from 'react';
+import "./custom.css";
+
+Router.events.on('routeChangeStart', nProgress.start);
+Router.events.on('routeChangeError', nProgress.done);
+Router.events.on('routeChangeComplete', nProgress.done);
+
+const clientSideEmotionCache = createEmotionCache();
+
+const App = (props) => {
+  const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
+
+  const getLayout = Component.getLayout ?? ((page) => page);
+
+  useEffect(() => {
+    gtm.initialize(gtmConfig);
+  }, []);
+
+  console.warn = () => { };
+
+  const getValues = (settings) => ({
+    theme: settings.theme,
+  });
+  const [theme, setTheme] = useState('');
+  const { settings, saveSettings } = useSettings();
+  const [values, setValues] = useState(getValues(settings));
+
+  useEffect(() => {
+    setValues(getValues(settings));
+  }, [settings]);
+
+  return (
+    <CacheProvider value={emotionCache}>
+      <Head>
+        <title>One Connect</title>
+        <meta name='viewport' content='initial-scale=1, width=device-width' />
+      </Head>
+      <ReduxProvider store={store}>
+        <AuthProvider>
+          <SettingsProvider>
+            <SettingsConsumer>
+              {({ settings }) => (
+                <ThemeProvider
+                  theme={createTheme({
+                    direction: settings.direction,
+                    responsiveFontSizes: settings.responsiveFontSizes,
+                    mode: settings.theme,
+                  })}
+                >
+                  <CssBaseline />
+                  <Toaster 
+                    position='top-center' 
+                    toastOptions={{
+                      style: {
+                        maxWidth: '600px',
+                        wordBreak: 'break-word',
+                        padding: '16px'
+                      },
+                      duration: 6000,
+                    }}
+                  />
+                  <AuthConsumer>
+                    {(auth) =>
+                      !auth.isInitialized ? (
+                        <SplashScreen />
+                      ) : (
+                        getLayout(<Component {...pageProps} />)
+                      )
+                    }
+                  </AuthConsumer>
+                </ThemeProvider>
+              )}
+            </SettingsConsumer>
+          </SettingsProvider>
+        </AuthProvider>
+      </ReduxProvider>
+    </CacheProvider>
+  );
+};
+
+export default App;

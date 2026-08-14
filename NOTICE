@@ -1,0 +1,22 @@
+OneConnect — Frontend dashboard for SAP-to-Kafka data integration
+Copyright (c) 2026 Onibex. All rights reserved.
+
+This product is source-available under LICENSE.md (PolyForm Strict 1.0.0, with a
+32-day evaluation under PolyForm Free Trial 1.0.0). It is not open source.
+Commercial use requires a separate license — see COMMERCIAL-LICENSE.md
+(contact@onibex.com).
+
+This application bundles or depends on third-party open-source packages,
+each under its own license (mostly MIT and Apache License 2.0). Full
+attribution and license texts are in THIRD-PARTY-NOTICES.md.
+
+One dependency, @mui/x-data-grid-pro, is commercial software licensed
+directly by MUI (Material-UI SAS) and is not covered by the Onibex license
+above; see THIRD-PARTY-NOTICES.md for details.
+
+Apache Kafka and the Kafka logo are trademarks of the Apache Software
+Foundation. Confluent and Confluent Cloud are trademarks of Confluent, Inc.
+SAP and SAP BTP are trademarks of SAP SE. Onibex is an independent product
+and is not endorsed by, sponsored by, or affiliated with the Apache Software
+Foundation, Confluent, Inc., or SAP SE. References to these products describe
+optional integration targets only.

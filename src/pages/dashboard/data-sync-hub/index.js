@@ -1,0 +1,56 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import {
+  Box,
+  Container,
+  Grid,
+} from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import {
+  useState,
+  useEffect
+} from 'react';
+import Head from 'next/head';
+import React from 'react';
+import { AuthGuard } from '../../../components/authentication/auth-guard';
+import { DashboardLayout } from '../../../components/dashboard/dashboard-layout';
+import { gtm } from '../../../lib/gtm';
+import { DataSyncHubGridDashboard } from '../../../components/dashboard/data-sync-hub/datasynchub-grid-dashboard';
+
+const DSHGridDashboard = () => {
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    gtm.push({ event: 'page_view' });
+  }, []);
+
+  return (
+    <>
+      <Head>
+        <title>Dashboard: One Connect </title>
+      </Head>
+      <Box
+        component='main'
+        // component={'p'}
+        sx={{
+          flexGrow: 1,
+          paddingTop: 6,
+          paddingBottom: 0,
+          width: '100%',
+        }}
+      >
+        <Container maxWidth='100%'
+        >
+          <DataSyncHubGridDashboard/>              
+        </Container>
+      </Box>  
+      
+    </>
+  );
+};
+
+DSHGridDashboard.getLayout = (page) => (
+  <AuthGuard>
+    <DashboardLayout>{page}</DashboardLayout>
+  </AuthGuard>
+);
+export default DSHGridDashboard;
