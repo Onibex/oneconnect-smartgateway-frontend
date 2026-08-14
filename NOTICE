@@ -10,10 +10,6 @@ This application bundles or depends on third-party open-source packages,
 each under its own license (mostly MIT and Apache License 2.0). Full
 attribution and license texts are in THIRD-PARTY-NOTICES.md.
 
-One dependency, @mui/x-data-grid-pro, is commercial software licensed
-directly by MUI (Material-UI SAS) and is not covered by the Onibex license
-above; see THIRD-PARTY-NOTICES.md for details.
-
 Apache Kafka and the Kafka logo are trademarks of the Apache Software
 Foundation. Confluent and Confluent Cloud are trademarks of Confluent, Inc.
 SAP and SAP BTP are trademarks of SAP SE. Onibex is an independent product

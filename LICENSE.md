@@ -16,9 +16,7 @@ For production or any other commercial use beyond the free trial, a
 commercial license is required — see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 
 Third-party packages used by this application keep their own licenses;
-nothing here relicenses them. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
-— in particular, `@mui/x-data-grid-pro` is commercial software from MUI and is
-**not** covered by either license above.
+nothing here relicenses them. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 SPDX (for SBOMs): LicenseRef-PolyForm-Strict-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0
 

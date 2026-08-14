@@ -105,9 +105,7 @@ consecutive days). It is not an open-source license.
 - **Commercial / production use:** requires a commercial license — see
   [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) · `contact@onibex.com`.
 - **Third-party packages** this application depends on keep their own
-  licenses; the Onibex license covers only Onibex's own material. One
-  dependency, `@mui/x-data-grid-pro`, is itself commercial software from MUI
-  and requires a separate MUI X license. See
+  licenses; the Onibex license covers only Onibex's own material. See
   [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [NOTICE](NOTICE).
 
 ---

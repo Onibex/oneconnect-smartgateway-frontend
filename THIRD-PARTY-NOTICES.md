@@ -15,34 +15,20 @@ CDN as pinned in `package.json`); none of their source is copied into this
 repository. When you build or deploy OneConnect you are responsible for
 complying with each package's license.
 
-## ⚠️ Commercial dependency: @mui/x-data-grid-pro
+## Note on MUI X: no Pro/commercial tier in use
 
-`@mui/x-data-grid-pro` is **not** open source. It is commercial software
-licensed directly by MUI (Material-UI SAS) under the MUI X End User License
-Agreement (EULA). Onibex does not bundle or redistribute it: `npm install`
-fetches it from MUI's own npm registry, under your own relationship with MUI
-— it is not sublicensed through Onibex, and this repository's license does
-not cover it. See <https://mui.com/x/introduction/licensing/> and the MUI X
-EULA at <https://mui.com/legal/mui-x-eula/>.
-
-Two clauses matter in practice:
-
-- **Per-developer, not per-deployment (EULA Art. 7.1).** A license is
-  required for every developer who works on the front-end code of a project
-  that incorporates the software, "regardless of whether they use it
-  directly or indirectly" — independent of whether the project itself is
-  open source, source-available, or how it's licensed downstream. If your
-  team modifies OneConnect's front-end, this applies to your developers, not
-  just to whoever deploys it.
-- **Evaluation window doesn't track Onibex's trial (EULA Art. 6).** MUI's
-  free evaluation is 30 days and **non-production only** (development,
-  testing, bug reproduction). It runs on its own clock, separate from the
-  32-day PolyForm Free Trial in [LICENSE.md](LICENSE.md). Running OneConnect
-  against real/production data during the Onibex trial can fall outside
-  MUI's evaluation terms even while still inside Onibex's.
-- Without a valid key, the component renders with a watermark and a console
-  warning but keeps working — end users are not blocked. No MUI X license
-  key is stored anywhere in this repository.
+`package.json` previously listed `@mui/x-data-grid-pro` and
+`@mui/x-data-grid-generator` (MUI X Pro-tier and a dev-only data generator),
+but neither is imported anywhere in `src/` — every data grid in this app uses
+`DataGrid` from the free, MIT-licensed `@mui/x-data-grid` (Community plan).
+Both unused packages were removed. This matters because the MUI X commercial
+EULA (<https://mui.com/legal/mui-x-eula/>) requires a per-developer license
+for anyone who works on front-end code that *incorporates* the Pro/Premium
+tier (Art. 7.1) — a requirement that only applies once the software is
+actually used, not merely listed as a dependency. With it removed, that
+requirement doesn't apply to this repository. If a future contribution adds
+a real MUI X Pro/Premium feature (row grouping, pivoting, etc.), re-add the
+package deliberately and revisit this note.
 
 ## Dependencies and their licenses
 
@@ -53,8 +39,7 @@ Two clauses matter in practice:
 | @fortawesome/fontawesome-svg-core, @fortawesome/react-fontawesome | MIT |
 | @fortawesome/free-solid-svg-icons | MIT (code) / CC BY 4.0 (icons) — see below |
 | @mui/icons-material, @mui/material | MIT |
-| @mui/x-charts, @mui/x-data-grid, @mui/x-data-grid-generator, @mui/x-date-pickers | MIT (MUI X Community plan) |
-| @mui/x-data-grid-pro | **Commercial (MUI X EULA)** — see above |
+| @mui/x-charts, @mui/x-data-grid, @mui/x-date-pickers | MIT (MUI X Community plan) |
 | @reduxjs/toolkit, react-redux, redux | MIT |
 | axios | MIT |
 | bootstrap, react-bootstrap, reactstrap | MIT |
