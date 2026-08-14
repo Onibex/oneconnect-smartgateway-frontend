@@ -574,6 +574,7 @@ export const OCIdWorkspace = ({ isAdminView = false, onGoBack = null }) => {
         connectorName: editingConfig.connectorName,
         workspaceId: editingConfig.workspaceId,
         kafkaSecretId: editingConfig.kafkaSecretId,
+        connectorVariant: editingConfig.connectorVariant,
         config: config
       };
 

@@ -82,11 +82,17 @@ export const WorkspaceTabsSection = ({
   const [viewAskSapOpen, setViewAskSapOpen] = React.useState(false);
   const [viewKafkaConnectOpen, setViewKafkaConnectOpen] = React.useState(false);
 
-  // Presto shares the same connector.class as SQL Server/PostgreSQL, so connectorMapping alone
-  // can't tell them apart - use the persisted dialect.name to resolve the right name/logo.
+  // SQL Server/PostgreSQL/Presto all share the same connector.class, so connectorMapping alone
+  // can't tell them apart - use the lightweight persisted connectorVariant to resolve name/logo
+  // without ever fetching the connector's full config just to render the list.
+  const jdbcVisualConnectors = {
+    'SQL Server': { name: 'SQL Server', logo: '/static/connectors/sqlserver.png' },
+    'PostgreSQL': { name: 'PostgreSQL', logo: '/static/connectors/postgresql.png' },
+    'Presto': { name: 'Presto', logo: '/static/connectors/presto.png' },
+  };
   const getConnectorDisplay = (connector) => {
-    if (connector.connectorClass === 'io.confluent.connect.jdbc.JdbcSinkConnector' && connector.config?.['dialect.name'] === 'PrestoDatabaseDialect') {
-      return { name: 'Presto', logo: '/static/connectors/presto.png' };
+    if (connector.connectorClass === 'io.confluent.connect.jdbc.JdbcSinkConnector' && jdbcVisualConnectors[connector.connectorVariant]) {
+      return jdbcVisualConnectors[connector.connectorVariant];
     }
     return connectorMapping[connector.connectorClass] || { name: 'Unknown', logo: null };
   };

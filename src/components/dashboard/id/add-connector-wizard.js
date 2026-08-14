@@ -675,6 +675,7 @@ export const AddConnectorWizard = () => {
           connectorName: values.name,
           workspaceId: workspaceId,
           kafkaSecretId: values.kafkaSecretId,
+          connectorVariant: values.connectorNameVisual,
           config: config
         };
 
