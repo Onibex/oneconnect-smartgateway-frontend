@@ -1,4 +1,4 @@
-OneConnect — Frontend dashboard for SAP-to-Kafka data integration
+OneConnect — SAP Integration Dashboard for Apache Kafka
 Copyright (c) 2026 Onibex. All rights reserved.
 
 This product is source-available under LICENSE.md (PolyForm Strict 1.0.0, with a
@@ -11,8 +11,8 @@ each under its own license (mostly MIT and Apache License 2.0). Full
 attribution and license texts are in THIRD-PARTY-NOTICES.md.
 
 Apache Kafka and the Kafka logo are trademarks of the Apache Software
-Foundation. Confluent and Confluent Cloud are trademarks of Confluent, Inc.
-SAP and SAP BTP are trademarks of SAP SE. Onibex is an independent product
-and is not endorsed by, sponsored by, or affiliated with the Apache Software
+Foundation. CONFLUENT is a registered trademark of Confluent, Inc. SAP and
+SAP BTP are trademarks of SAP SE. Onibex is an independent product and is
+not endorsed by, sponsored by, or affiliated with the Apache Software
 Foundation, Confluent, Inc., or SAP SE. References to these products describe
 optional integration targets only.

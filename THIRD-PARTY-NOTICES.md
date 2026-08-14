@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-**OneConnect — Frontend dashboard for SAP-to-Kafka data integration**
+**OneConnect — SAP Integration Dashboard for Apache Kafka**
 Copyright (c) 2026 Onibex. All rights reserved.
 
 OneConnect is source-available under [LICENSE.md](LICENSE.md) (PolyForm

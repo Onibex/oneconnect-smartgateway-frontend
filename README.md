@@ -9,15 +9,15 @@ logs, and traceability for B2B e-commerce and SAP data sync scenarios.
      b2b-ecommerce, kafka-connect -->
 
 > Maintained by the [Onibex](https://onibex.com) team. OneConnect is the
-> operator UI for our SAP↔Kafka bridge: create workspaces, wire up Kafka
-> Connect connectors, and monitor the data flowing between SAP environments
-> and downstream systems.
+> operator UI for our SAP↔[Apache Kafka](https://kafka.apache.org/) bridge:
+> create workspaces, wire up Kafka Connect connectors, and monitor the data
+> flowing between SAP environments and downstream systems.
 
 ---
 
 ## What it does
 
-- **Workspaces** — create and configure a data-sync workspace per SAP
+- **SAP Links** — create and configure a data-sync sap links per SAP
   environment, targeting a Kafka deployment (Confluent Cloud, Confluent
   Platform, or any Kafka-compatible cluster) and its schema registry.
 - **Connectors** — add and manage Kafka Connect sink/source connectors for
@@ -26,8 +26,6 @@ logs, and traceability for B2B e-commerce and SAP data sync scenarios.
   and Presto.
 - **SAP bridge onboarding** — guided setup for connecting a SAP environment
   (IDoc-based data sources) into a workspace.
-- **Data Sync Hub** — admin panel for connector/workspace licenses, Kafka row
-  metrics, and point-in-time snapshots.
 - **Logs & traceability** — filterable log viewer (producer / consumer / SAP
   sources) with Excel export, and a traceability module for tracking records
   end-to-end.
@@ -111,9 +109,9 @@ consecutive days). It is not an open-source license.
 ---
 
 Apache Kafka and the Kafka logo are trademarks of the Apache Software
-Foundation. Confluent and Confluent Cloud are trademarks of Confluent, Inc.
-SAP and SAP BTP are trademarks of SAP SE. Onibex is an independent product
-and is not endorsed by or affiliated with the Apache Software Foundation,
+Foundation. CONFLUENT is a registered trademark of Confluent, Inc. SAP and
+SAP BTP are trademarks of SAP SE. Onibex is an independent product and is
+not endorsed by or affiliated with the Apache Software Foundation,
 Confluent, Inc., or SAP SE. References to these products describe optional
 integration targets only.
 

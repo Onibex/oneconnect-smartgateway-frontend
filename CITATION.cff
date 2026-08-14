@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you reference this project, please cite it as below."
-title: "OneConnect — SAP-to-Kafka Integration Dashboard"
+title: "OneConnect — SAP Integration Dashboard for Apache Kafka"
 abstract: >-
   Next.js/React frontend for OneConnect, Onibex's dashboard to manage SAP
   data integration workspaces backed by Apache Kafka: connectors, schema
@@ -9,7 +9,7 @@ type: software
 authors:
   - name: "Onibex"
     website: "https://onibex.com"
-license: LicenseRef-PolyForm-Strict-1.0.0
+license-url: "https://polyformproject.org/licenses/strict/1.0.0"
 version: "1.0.0"
 date-released: "2026-08-14"
 url: "https://onibex.com"
