@@ -2,7 +2,7 @@
 
 Onibex offers commercial licenses for production use of OneConnect,
 including deployment support, SLAs and integration services for
-SAP ↔ e-commerce / SAP ↔ Kafka data synchronization scenarios.
+SAP ↔ Kafka data synchronization scenarios.
 
 Contact: contact@onibex.com · https://www.onibex.com
 

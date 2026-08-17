@@ -1,0 +1,49 @@
+# OneConnect — SAP Integration Dashboard for Apache Kafka
+
+> Next.js/React dashboard from Onibex to manage SAP-to-Kafka data
+> integration: workspaces, Kafka Connect connectors, and schema registries.
+> Source-available under a dual PolyForm license; a commercial license is
+> required for production use.
+
+OneConnect is the operator UI for Onibex's SAP-to-[Apache
+Kafka](https://kafka.apache.org/) bridge. It lets a team create and
+configure a data-sync workspace per SAP environment, targeting a Kafka
+deployment — Confluent Cloud, Confluent Platform, or any Kafka-compatible
+cluster — and its schema registry. From there it manages Kafka Connect
+sink/source connectors (PostgreSQL, SQL Server, Snowflake, BigQuery,
+Databricks, Amazon S3, Google Cloud Storage, ClickHouse, DB2, SAP HANA,
+Apache Iceberg, Presto), guides SAP environment (IDoc-based) onboarding, and
+gives operators a filterable producer/consumer/SAP log viewer with Excel
+export, a traceability module, and multi-user/role-based administration.
+
+Built with Next.js and React, using MUI for the interface. The backend API
+this frontend talks to (workspace/builder, auth, logs, license manager,
+Kafka row metrics) is a separate service and is not part of this
+repository — see the README's Configuration section for the environment
+variables that point to it.
+
+## Docs
+
+- [README](https://github.com/onibex/oneconnect-frontend/blob/main/README.md): what it does, prerequisites, setup (local + Docker), and configuration.
+- [CITATION.cff](https://github.com/onibex/oneconnect-frontend/blob/main/CITATION.cff): how to cite this project.
+
+## Licensing
+
+- [LICENSE.md](https://github.com/onibex/oneconnect-frontend/blob/main/LICENSE.md): source-available, at your option, under PolyForm Strict 1.0.0 (any noncommercial use; no distribution or derivative works) or PolyForm Free Trial 1.0.0 (evaluate for your business for up to 32 consecutive days). Not an open-source license.
+- [COMMERCIAL-LICENSE.md](https://github.com/onibex/oneconnect-frontend/blob/main/COMMERCIAL-LICENSE.md): required for production or any other commercial use. Contact: contact@onibex.com.
+- [THIRD-PARTY-NOTICES.md](https://github.com/onibex/oneconnect-frontend/blob/main/THIRD-PARTY-NOTICES.md): third-party dependency licenses (mostly MIT and Apache License 2.0) — this repository's license covers only Onibex's own code under `src/`.
+- [NOTICE](https://github.com/onibex/oneconnect-frontend/blob/main/NOTICE): copyright and trademark notices.
+
+Apache Kafka and the Kafka logo are trademarks of the Apache Software
+Foundation. CONFLUENT is a registered trademark of Confluent, Inc. SAP and
+SAP BTP are trademarks of SAP SE. Onibex is an independent product and is
+not endorsed by or affiliated with the Apache Software Foundation,
+Confluent, Inc., or SAP SE. References to these products describe optional
+integration targets only.
+
+## Optional
+
+- [Apache Kafka](https://kafka.apache.org/): the streaming platform OneConnect integrates with.
+- [Next.js](https://nextjs.org/): the framework this dashboard is built on.
+- [MUI](https://mui.com/): the component library used for the interface.
+- [PolyForm Project](https://polyformproject.org/): the license family this repository is published under.
