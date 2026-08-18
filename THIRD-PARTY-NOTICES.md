@@ -1,7 +1,7 @@
 # Third-Party Notices
 
 **OneConnect — SAP Integration Dashboard for Apache Kafka**
-Copyright (c) 2026 Onibex. All rights reserved.
+Copyright (c) 2026 Onibex, LLC. All rights reserved.
 
 OneConnect is source-available under [LICENSE.md](LICENSE.md) (PolyForm
 Strict 1.0.0 / PolyForm Free Trial 1.0.0). That license covers **only
