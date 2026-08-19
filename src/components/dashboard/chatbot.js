@@ -2,9 +2,12 @@ import React from "react";
 
 // Zoho Sales IQ widget code
 export default function ZohoSalesIQ(props) {
+  const widgetCode = process.env.NEXT_PUBLIC_ZOHO_SALESIQ_ID;
+  if (!widgetCode) return null;
+
   window.$zoho = window.$zoho || {};
   window.$zoho.salesiq = window.$zoho.salesiq || {
-    widgetcode: 'siq51cd3e2eb7523258baf8781ae9a91b482d04b60b66012021ac5cc6198e39a08d',
+    widgetcode: widgetCode,
     values: {},
     ready: function () { },
   };

@@ -1,8 +1,9 @@
-# OneConnect — SAP Integration Dashboard for Apache Kafka
+# OneConnect, Powered by Apache Kafka — integration dashboard for SAP data
 
-**OneConnect** is a Next.js / React dashboard for managing **SAP-to-Kafka**
-data integration: workspaces, Kafka Connect connectors, schema registries,
-logs, and traceability for B2B e-commerce and SAP data sync scenarios.
+**OneConnect** is a Next.js / React dashboard for managing **SAP-to-Apache
+Kafka** data integration: workspaces, Kafka Connect connectors, schema
+registries, logs, and traceability for B2B e-commerce and SAP data sync
+scenarios.
 
 <!-- Suggested GitHub topics: sap, sap-integration, kafka, apache-kafka, idoc,
      sap-btp, event-driven, nextjs, react, schema-registry, apicurio,
@@ -65,7 +66,8 @@ pointed at any backend without rebuilding.
 ## Configuration
 
 All configuration is environment-based (`NEXT_PUBLIC_*` variables). The two
-checked-in files are templates:
+checked-in files are templates — point `NEXT_PUBLIC_API_BASE` at your own
+backend instance:
 
 | File | Purpose |
 |---|---|
@@ -84,6 +86,7 @@ Key variables:
 | `NEXT_PUBLIC_KRM_PATH_API` | Kafka row metrics service path |
 | `NEXT_PUBLIC_SMTP_ENABLED` | Enables email notifications and user-creation emails |
 | `NEXT_PUBLIC_ENABLE_WORKSPACE_CREATION` | Toggles the "new workspace" flow |
+| `NEXT_PUBLIC_ZOHO_SALESIQ_ID` | Zoho SalesIQ widget code; leave empty to disable the support chat widget |
 
 The backend API these variables point to is a separate service and is not
 part of this repository.
@@ -92,7 +95,7 @@ part of this repository.
 
 ## License
 
-Copyright (c) 2026 Onibex, LLC. All rights reserved.
+Copyright (c) 2026 Onibex. All rights reserved.
 
 This repository is **source-available** under [LICENSE.md](LICENSE.md). You
 may use it under **either** of two licenses, at your option: **PolyForm
