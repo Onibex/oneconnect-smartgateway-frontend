@@ -1,8 +1,14 @@
 {
   "name": "oneconnect-frontend",
-  "version": "1.0.0",
-  "description": "OneConnect — dashboard to manage SAP-to-Kafka data integration workspaces, connectors and schema registries.",
-  "license": "LicenseRef-PolyForm-Strict-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0",
+  "version": "2.9.6",
+  "private": true,
+  "description": "OneConnect — dashboard to manage SAP-to-Apache Kafka data integration workspaces, connectors and schema registries.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Onibex/oneconnect-frontend.git"
+  },
+  "homepage": "https://onibex.com",
   "scripts": {
     "dev": "env-cmd -f src/.env/.env.development next dev -p 2001",
     "build:dev": "env-cmd -f src/.env/.env.development next build",

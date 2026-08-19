@@ -1,6 +1,6 @@
 # License
 
-Copyright (c) 2026 Onibex, LLC. All rights reserved.
+Copyright (c) 2026 Onibex. All rights reserved.
 
 This software is source-available. You may use it under EITHER of the
 following licenses, at your option:

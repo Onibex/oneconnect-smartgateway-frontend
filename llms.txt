@@ -1,6 +1,6 @@
-# OneConnect — SAP Integration Dashboard for Apache Kafka
+# OneConnect, Powered by Apache Kafka — integration dashboard for SAP data
 
-> Next.js/React dashboard from Onibex to manage SAP-to-Kafka data
+> Next.js/React dashboard from Onibex to manage SAP-to-Apache Kafka data
 > integration: workspaces, Kafka Connect connectors, and schema registries.
 > Source-available under a dual PolyForm license; a commercial license is
 > required for production use.
@@ -24,15 +24,15 @@ variables that point to it.
 
 ## Docs
 
-- [README](https://github.com/onibex/oneconnect-frontend/blob/main/README.md): what it does, prerequisites, setup (local + Docker), and configuration.
-- [CITATION.cff](https://github.com/onibex/oneconnect-frontend/blob/main/CITATION.cff): how to cite this project.
+- [README](https://github.com/Onibex/oneconnect-frontend/blob/main/README.md): what it does, prerequisites, setup (local + Docker), and configuration.
+- [CITATION.cff](https://github.com/Onibex/oneconnect-frontend/blob/main/CITATION.cff): how to cite this project.
 
 ## Licensing
 
-- [LICENSE.md](https://github.com/onibex/oneconnect-frontend/blob/main/LICENSE.md): source-available, at your option, under PolyForm Strict 1.0.0 (any noncommercial use; no distribution or derivative works) or PolyForm Free Trial 1.0.0 (evaluate for your business for up to 32 consecutive days). Not an open-source license.
-- [COMMERCIAL-LICENSE.md](https://github.com/onibex/oneconnect-frontend/blob/main/COMMERCIAL-LICENSE.md): required for production or any other commercial use. Contact: contact@onibex.com.
-- [THIRD-PARTY-NOTICES.md](https://github.com/onibex/oneconnect-frontend/blob/main/THIRD-PARTY-NOTICES.md): third-party dependency licenses (mostly MIT and Apache License 2.0) — this repository's license covers only Onibex's own code under `src/`.
-- [NOTICE](https://github.com/onibex/oneconnect-frontend/blob/main/NOTICE): copyright and trademark notices.
+- [LICENSE.md](https://github.com/Onibex/oneconnect-frontend/blob/main/LICENSE.md): source-available, at your option, under PolyForm Strict 1.0.0 (any noncommercial use; no distribution or derivative works) or PolyForm Free Trial 1.0.0 (evaluate for your business for up to 32 consecutive days). Not an open-source license.
+- [COMMERCIAL-LICENSE.md](https://github.com/Onibex/oneconnect-frontend/blob/main/COMMERCIAL-LICENSE.md): required for production or any other commercial use. Contact: contact@onibex.com.
+- [THIRD-PARTY-NOTICES.md](https://github.com/Onibex/oneconnect-frontend/blob/main/THIRD-PARTY-NOTICES.md): third-party dependency licenses (mostly MIT and Apache License 2.0) — this repository's license covers only Onibex's own code under `src/`.
+- [NOTICE](https://github.com/Onibex/oneconnect-frontend/blob/main/NOTICE): copyright and trademark notices.
 
 Apache Kafka and the Kafka logo are trademarks of the Apache Software
 Foundation. CONFLUENT is a registered trademark of Confluent, Inc. SAP and
