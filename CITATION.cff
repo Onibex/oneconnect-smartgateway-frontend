@@ -7,10 +7,10 @@ abstract: >-
   registries, workspace configuration, logs and traceability.
 type: software
 authors:
-  - name: "Onibex"
+  - name: "Onibex, LLC"
     website: "https://onibex.com"
 license-url: "https://polyformproject.org/licenses/strict/1.0.0"
-version: "2.9.6"
+version: "2.9.7"
 date-released: "2026-08-14"
 url: "https://onibex.com"
 repository-code: "https://github.com/Onibex/oneconnect-frontend"  # TODO: confirm final repo URL

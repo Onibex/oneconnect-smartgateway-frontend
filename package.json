@@ -1,9 +1,10 @@
 {
   "name": "oneconnect-frontend",
-  "version": "2.9.6",
+  "version": "2.9.7",
   "private": true,
   "description": "OneConnect — dashboard to manage SAP-to-Apache Kafka data integration workspaces, connectors and schema registries.",
   "license": "SEE LICENSE IN LICENSE.md",
+  "author": "Onibex, LLC",
   "repository": {
     "type": "git",
     "url": "https://github.com/Onibex/oneconnect-frontend.git"
@@ -16,7 +17,9 @@
     "start:prodDocker": "next build && next start -p 5050",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "license:add": "license-check-and-add add -f license-config.json",
+    "license:check": "license-check-and-add check -f license-config.json"
   },
   "dependencies": {
     "@date-io/dayjs": "^3.0.0",
@@ -73,7 +76,8 @@
   "devDependencies": {
     "@svgr/webpack": "^6.2.1",
     "eslint": "10.0.0",
-    "eslint-config-next": "16.1.6"
+    "eslint-config-next": "16.1.6",
+    "license-check-and-add": "^4.0.5"
   },
   "overrides": {
     "axios": "$axios",

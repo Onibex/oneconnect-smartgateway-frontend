@@ -95,7 +95,7 @@ part of this repository.
 
 ## License
 
-Copyright (c) 2026 Onibex. All rights reserved.
+Copyright (c) 2026 Onibex, LLC. All rights reserved.
 
 This repository is **source-available** under [LICENSE.md](LICENSE.md). You
 may use it under **either** of two licenses, at your option: **PolyForm
