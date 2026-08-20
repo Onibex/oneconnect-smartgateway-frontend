@@ -1,0 +1,36 @@
+{
+  "license": "license-header.txt",
+  "licenseFormats": {
+    "js|jsx|ts|tsx|css": {
+      "prepend": "/*",
+      "append": " */",
+      "eachLine": {
+        "prepend": " * "
+      }
+    }
+  },
+  "ignore": [
+    ".dockerignore",
+    ".eslintrc.json",
+    ".gitignore",
+    ".npmrc",
+    "CITATION.cff",
+    "COMMERCIAL-LICENSE.md",
+    "Dockerfile",
+    "LICENSE.md",
+    "NOTICE",
+    "README.md",
+    "THIRD-PARTY-NOTICES.md",
+    "docker-compose.yml",
+    "entrypoint.sh",
+    "license-config.json",
+    "license-header.txt",
+    "llms.txt",
+    "next.config.js",
+    "package-lock.json",
+    "package.json",
+    "public/**",
+    "src/.env/**",
+    "src/**/*.svg"
+  ]
+}
