@@ -34,6 +34,8 @@ variables that point to it.
 - [THIRD-PARTY-NOTICES.md](https://github.com/Onibex/oneconnect-frontend/blob/main/THIRD-PARTY-NOTICES.md): third-party dependency licenses (mostly MIT and Apache License 2.0) — this repository's license covers only Onibex's own code under `src/`.
 - [NOTICE](https://github.com/Onibex/oneconnect-frontend/blob/main/NOTICE): copyright and trademark notices.
 
+Copyright (c) 2026 Onibex, LLC. All rights reserved.
+
 Apache Kafka and the Kafka logo are trademarks of the Apache Software
 Foundation. CONFLUENT is a registered trademark of Confluent, Inc. SAP and
 SAP BTP are trademarks of SAP SE. Onibex is an independent product and is

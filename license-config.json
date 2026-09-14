@@ -7,6 +7,11 @@
       "eachLine": {
         "prepend": " * "
       }
+    },
+    "^Dockerfile|yml|yaml": {
+      "eachLine": {
+        "prepend": "# "
+      }
     }
   },
   "ignore": [
@@ -16,17 +21,15 @@
     ".npmrc",
     "CITATION.cff",
     "COMMERCIAL-LICENSE.md",
-    "Dockerfile",
     "LICENSE.md",
     "NOTICE",
     "README.md",
     "THIRD-PARTY-NOTICES.md",
-    "docker-compose.yml",
     "entrypoint.sh",
+    ".nojekyll",
     "license-config.json",
     "license-header.txt",
     "llms.txt",
-    "next.config.js",
     "package-lock.json",
     "package.json",
     "public/**",
