@@ -43,7 +43,7 @@ export const OCLogin = (props) => {
     initialValues: {
       rfc: '',
       email: localStorage.getItem('rememberUser') == 'true' ? localStorage.getItem('email') : '',
-      password: localStorage.getItem('rememberUser') == 'true' ? localStorage.getItem('password') : '',
+      password: '',
       submit: null,
       passwordsha: '',
       rememberUser: localStorage.getItem('rememberUser') == 'true' ? true : false,
@@ -61,7 +61,7 @@ export const OCLogin = (props) => {
     onSubmit: async (values) => {
       localStorage.setItem('rememberUser', values.rememberUser);
       localStorage.setItem('email', localStorage.getItem('rememberUser') == 'true' ? values.email : '');
-      localStorage.setItem('password', localStorage.getItem('rememberUser') == 'true' ? values.password : '');
+      // Password is never persisted to localStorage, even with "remember me" on.
 
       axios.post(`${process.env.NEXT_PUBLIC_API_BASE}${process.env.NEXT_PUBLIC_AUTH_PATH_API_BASE}/auth/signin`, {
         username: values.email,

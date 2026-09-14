@@ -17,11 +17,9 @@ export const handleLogout = (props) => {
         sessionStorage.clear();
         if (localStorage.getItem('rememberUser') == 'true') {
             var email = localStorage.getItem('email');
-            var password = localStorage.getItem('password');
             var rememberUser = localStorage.getItem('rememberUser');
             localStorage.clear();
             localStorage.setItem('email', email)
-            localStorage.setItem('password', password)
             localStorage.setItem('rememberUser', rememberUser)
         } else {
             localStorage.clear()
