@@ -9,7 +9,10 @@
 import { useEffect } from 'react';
 import Head from 'next/head';
 import Router from 'next/router';
-import { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
+import { t } from 'i18next';
+import { startSessionWatch } from '../lib/session';
+import { handleLogout } from '../functions/logout';
 import { Provider as ReduxProvider } from 'react-redux';
 import nProgress from 'nprogress';
 import { CacheProvider } from '@emotion/react';
@@ -49,6 +52,13 @@ const App = (props) => {
   useEffect(() => {
     gtm.initialize(gtmConfig);
   }, []);
+
+  // SOC2: close the session after 30 minutes without activity and keep the access token fresh
+  useEffect(() => startSessionWatch(() => {
+    handleLogout();
+    toast.error(t('Your session was closed due to inactivity.'));
+    Router.push('/authentication/login');
+  }), []);
 
   console.warn = () => { };
 

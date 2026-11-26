@@ -19,7 +19,7 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_SMTP_ENABLED: process.env.NEXT_PUBLIC_SMTP_ENABLED || 'true',
     NEXT_PUBLIC_ENABLE_WORKSPACE_CREATION: process.env.NEXT_PUBLIC_ENABLE_WORKSPACE_CREATION || 'true',
-    NEXT_PUBLIC_FRONTEND_VERSION: process.env.NEXT_PUBLIC_FRONTEND_VERSION || 'v2.9.7',
+    NEXT_PUBLIC_FRONTEND_VERSION: process.env.NEXT_PUBLIC_FRONTEND_VERSION || 'v2.10.0',
     NEXT_PUBLIC_LEARN_URL: process.env.NEXT_PUBLIC_LEARN_URL || 'https://github.com/Onibex/oneconnect-docs/tree/main/Smart_Gateway',
   },
 
@@ -40,6 +40,24 @@ const nextConfig = {
     '@mui/icons-material': {
       transform: '@mui/icons-material/{{member}}',
     },
+  },
+
+  poweredByHeader: false,
+
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'geolocation=(), microphone=(), camera=()' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+        ],
+      },
+    ];
   },
 }
 

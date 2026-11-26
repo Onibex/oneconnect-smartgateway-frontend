@@ -6,6 +6,7 @@
  * Source-available under PolyForm Strict 1.0.0 / PolyForm Free Trial 1.0.0.
  * Commercial licenses: contact@onibex.com — see LICENSE.md.
  */
+import { revokeSession } from '../../lib/session';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -40,6 +41,7 @@ export const AccountPopover = (props) => {
   };
   const handleLogout = async () => {
     try {
+      revokeSession();
       const interval_id = window.setInterval(function () { }, Number.MAX_SAFE_INTEGER);
       for (let i = 1; i < interval_id; i++) {
         window.clearInterval(i);

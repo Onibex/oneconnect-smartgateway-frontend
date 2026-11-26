@@ -6,6 +6,7 @@
  * Source-available under PolyForm Strict 1.0.0 / PolyForm Free Trial 1.0.0.
  * Commercial licenses: contact@onibex.com — see LICENSE.md.
  */
+import { storeTokens } from '../../lib/session';
 import { useRouter } from 'next/router';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
@@ -69,6 +70,7 @@ export const OCRegister = (props) => {
 
   let error1 = false;
   let error2 = true;
+  let error3 = true;
   useEffect(() => {
     setBgValue(getBgValue(settings));
   }, [settings]);
@@ -99,11 +101,15 @@ export const OCRegister = (props) => {
       submit: null,
     },
     validationSchema: Yup.object({
+      // Same policy as the backend (oneconnect-auth PasswordPolicyService)
       password: Yup.string()
         .required(t('This field is required'))
-        .min(10, t(''))
-        .max(40)
-        .matches(/^(?=.*[!@#.\$%\^&\*\_])/, t('')),
+        .min(12, t('At least 12 characters'))
+        .max(64)
+        .matches(/[A-Z]/, t('At least 1 uppercase letter, 1 lowercase letter and 1 number'))
+        .matches(/[a-z]/, t('At least 1 uppercase letter, 1 lowercase letter and 1 number'))
+        .matches(/[0-9]/, t('At least 1 uppercase letter, 1 lowercase letter and 1 number'))
+        .matches(/[^A-Za-z0-9]/, t('At least 1 special character (e.g. !@#$/*&Ñ)')),
       passwordConfirm: Yup.string()
         .oneOf([Yup.ref('password'), null], t('Passwords must match'))
         .required(t('This field is required')),
@@ -125,7 +131,7 @@ export const OCRegister = (props) => {
           username: email,
           password: values.password,
         }).then(async (response) => {
-          localStorage.setItem('token_oc', response.data.accessToken)
+          storeTokens(response.data)
           sessionStorage.setItem('role', response.data.roles)
           const config = {
             headers: { Authorization: `Bearer ${localStorage.getItem('token_oc')}` }
@@ -178,11 +184,14 @@ export const OCRegister = (props) => {
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
   };
-  if (formik.values.password.length < 10) {
+  if (formik.values.password.length < 12) {
     error1 = true
   }
-  if (formik.values.password.match(/^(?=.*[!@#.\$%\^&\*\_])/)) {
+  if (/[^A-Za-z0-9]/.test(formik.values.password)) {
     error2 = false
+  }
+  if (/[A-Z]/.test(formik.values.password) && /[a-z]/.test(formik.values.password) && /[0-9]/.test(formik.values.password)) {
+    error3 = false
   }
   return (
     <form noValidate onSubmit={formik.handleSubmit} {...props}>
@@ -209,7 +218,7 @@ export const OCRegister = (props) => {
           <FormControl fullWidth variant='outlined'>
             <InputLabel
               htmlFor='outlined-adornment-password'
-              error={formik.values.password.length < 10 ? true : Boolean(formik.touched.password && formik.errors.password)}
+              error={formik.values.password.length < 12 ? true : Boolean(formik.touched.password && formik.errors.password)}
               value={formik.values.password}
               label={t('Contraseña')}
               name='password'
@@ -219,7 +228,7 @@ export const OCRegister = (props) => {
             <OutlinedInput
               autoComplete="on"
               fullWidth
-              error={formik.values.password.length < 10 ? true : Boolean(formik.touched.password && formik.errors.password)}
+              error={formik.values.password.length < 12 ? true : Boolean(formik.touched.password && formik.errors.password)}
               onBlur={formik.handleBlur}
               onChange={formik.handleChange}
               value={formik.values.password}
@@ -268,7 +277,7 @@ export const OCRegister = (props) => {
                   textAlign: 'left',
                 }}
               >
-                {t('At least 10 characters')}
+                {t('At least 12 characters')}
               </Typography>
             </ListItem>
             <ListItem>
@@ -282,6 +291,19 @@ export const OCRegister = (props) => {
                 }}
               >
                 {t('At least 1 special character (e.g. !@#$/*&Ñ)')}
+              </Typography>
+            </ListItem>
+            <ListItem>
+              <Typography
+                color={error3 ? 'error' : 'neutral.400'}
+                style={{
+                  fontSize: '15px',
+                  marginTop: -15,
+                  marginLeft: -15,
+                  textAlign: 'left',
+                }}
+              >
+                {t('At least 1 uppercase letter, 1 lowercase letter and 1 number')}
               </Typography>
             </ListItem>
           </List>

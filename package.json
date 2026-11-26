@@ -1,6 +1,6 @@
 {
   "name": "oneconnect-frontend",
-  "version": "2.9.7",
+  "version": "2.10.0",
   "private": true,
   "description": "OneConnect — dashboard to manage SAP-to-Apache Kafka data integration workspaces, connectors and schema registries.",
   "license": "SEE LICENSE IN LICENSE.md",
@@ -50,7 +50,7 @@
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
     "nanoid": "^5.1.0",
-    "next": "16.1.6",
+    "next": "16.3.5",
     "nprogress": "^0.2.0",
     "prop-types": "^15.8.1",
     "react": "^19.0.0",
@@ -82,9 +82,10 @@
   "overrides": {
     "axios": "$axios",
     "cross-spawn": "7.0.5",
-    "brace-expansion": "2.0.2",
+    "brace-expansion": "2.1.7",
     "diff": "5.2.2",
     "glob": "10.5.0",
-    "tar": "7.5.7"
+    "tar": "7.5.7",
+    "uuid": "11.1.1"
   }
 }

@@ -6,10 +6,13 @@
  * Source-available under PolyForm Strict 1.0.0 / PolyForm Free Trial 1.0.0.
  * Commercial licenses: contact@onibex.com — see LICENSE.md.
  */
+import { revokeSession } from "../lib/session";
 import toast from "react-hot-toast";
 
 export const handleLogout = (props) => {
     try {
+        // Ends the session on the server before the refresh token is cleared locally
+        revokeSession();
         const interval_id = window.setInterval(function () { }, Number.MAX_SAFE_INTEGER);
         for (let i = 1; i < interval_id; i++) {
             window.clearInterval(i);

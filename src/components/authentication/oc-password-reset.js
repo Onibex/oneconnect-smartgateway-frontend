@@ -45,6 +45,7 @@ export const OCPasswordReset = (props, { route }) => {
   const param00 = params.get('id');
   let error1 = false;
   let error2 = true;
+  let error3 = true;
 
   useEffect(() => {
     if (!param00) {
@@ -60,11 +61,15 @@ export const OCPasswordReset = (props, { route }) => {
       passwordConfirm: '',
     },
     validationSchema: Yup.object({
+      // Same policy as the backend (oneconnect-auth PasswordPolicyService)
       password: Yup.string()
         .required(t('This field is required'))
-        .min(10, t(''))
-        .max(40)
-        .matches(/^(?=.*[!@#.\$%\^&\*\_])/, t('')),
+        .min(12, t('At least 12 characters'))
+        .max(64)
+        .matches(/[A-Z]/, t('At least 1 uppercase letter, 1 lowercase letter and 1 number'))
+        .matches(/[a-z]/, t('At least 1 uppercase letter, 1 lowercase letter and 1 number'))
+        .matches(/[0-9]/, t('At least 1 uppercase letter, 1 lowercase letter and 1 number'))
+        .matches(/[^A-Za-z0-9]/, t('At least 1 special character (e.g. !@#$/*&Ñ)')),
       passwordConfirm: Yup.string()
         .oneOf([Yup.ref('password'), null], t('Passwords must match'))
         .required(t('This field is required')),
@@ -84,18 +89,23 @@ export const OCPasswordReset = (props, { route }) => {
           });
           router.push('/authentication/password-recovery');
         } else {
-          toast.error(t('An error occurred: ') + error + '\n' + error.response.data);
+          // Password policy errors from the backend (e.g. reused password) come as a list
+          const data = error.response?.data;
+          toast.error(data?.errors ? data.errors.join('\n') : t('An error occurred: ') + error + '\n' + data, { duration: 10000 });
         }
       }
       );
     },
   });
 
-  if (formik.values.password.length < 10) {
+  if (formik.values.password.length < 12) {
     error1 = true
   }
-  if (formik.values.password.match(/^(?=.*[!@#.\$%\^&\*\_])/)) {
+  if (/[^A-Za-z0-9]/.test(formik.values.password)) {
     error2 = false
+  }
+  if (/[A-Z]/.test(formik.values.password) && /[a-z]/.test(formik.values.password) && /[0-9]/.test(formik.values.password)) {
+    error3 = false
   }
 
   const [values, setValues] = React.useState({
@@ -133,7 +143,7 @@ export const OCPasswordReset = (props, { route }) => {
             variant='outlined'>
             <InputLabel
               htmlFor='outlined-adornment-password'
-              error={formik.values.password.length < 10 ? true : Boolean(formik.touched.password && formik.errors.password)}
+              error={formik.values.password.length < 12 ? true : Boolean(formik.touched.password && formik.errors.password)}
               value={formik.values.password}
               label={t('Contraseña')}
               name='password'
@@ -142,7 +152,7 @@ export const OCPasswordReset = (props, { route }) => {
             </InputLabel>
             <OutlinedInput
               fullWidth
-              error={formik.values.password.length < 10 ? true : Boolean(formik.touched.password && formik.errors.password)}
+              error={formik.values.password.length < 12 ? true : Boolean(formik.touched.password && formik.errors.password)}
               onBlur={formik.handleBlur}
               onChange={formik.handleChange}
               value={formik.values.password}
@@ -191,7 +201,7 @@ export const OCPasswordReset = (props, { route }) => {
                   textAlign: 'left',
                 }}
               >
-                {t('At least 10 characters')}
+                {t('At least 12 characters')}
               </Typography>
             </ListItem>
             <ListItem>
@@ -205,6 +215,19 @@ export const OCPasswordReset = (props, { route }) => {
                 }}
               >
                 {t('At least 1 special character (e.g. !@#$/*&Ñ)')}
+              </Typography>
+            </ListItem>
+            <ListItem>
+              <Typography
+                color={error3 ? 'error' : 'neutral.400'}
+                style={{
+                  fontSize: '15px',
+                  marginTop: -15,
+                  marginLeft: -15,
+                  textAlign: 'left',
+                }}
+              >
+                {t('At least 1 uppercase letter, 1 lowercase letter and 1 number')}
               </Typography>
             </ListItem>
           </List>

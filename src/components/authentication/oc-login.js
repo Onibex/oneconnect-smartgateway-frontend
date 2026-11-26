@@ -6,6 +6,7 @@
  * Source-available under PolyForm Strict 1.0.0 / PolyForm Free Trial 1.0.0.
  * Commercial licenses: contact@onibex.com — see LICENSE.md.
  */
+import { storeTokens } from '../../lib/session';
 import { useRouter } from 'next/router';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
@@ -39,6 +40,8 @@ export const OCLogin = (props) => {
   const router = useRouter();
   const { t } = useTranslation();
   const enableWorkspaceCreation = true;
+  // Clean up passwords stored in the browser by previous versions
+  localStorage.removeItem('password');
   const formik = useFormik({
     initialValues: {
       rfc: '',
@@ -55,7 +58,7 @@ export const OCLogin = (props) => {
         .email(t('Must be a valid email')),
       password: Yup
         .string()
-        .max(40)
+        .max(64)
         .required(t('This field is required')),
     }),
     onSubmit: async (values) => {
@@ -67,7 +70,7 @@ export const OCLogin = (props) => {
         username: values.email,
         password: values.password,
       }).then((response) => {
-        localStorage.setItem('token_oc', response.data.accessToken)
+        storeTokens(response.data)
         sessionStorage.setItem('role', response.data.roles);
         const userRole = sessionStorage.getItem('role');
         const config = {
@@ -144,8 +147,16 @@ export const OCLogin = (props) => {
       }).catch((error) => {
         if (error.response) {
           switch (error.response.status) {
-            case 403:
+            case 401:
               toast.error(t('An error occurred: Incorrect email or password'));
+              break;
+            case 403:
+              if (error.response.data?.code === 'PASSWORD_EXPIRED') {
+                toast.error(t('Your password has expired. Please set a new one.'), { duration: 10000 });
+                router.push('/authentication/password-recovery');
+              } else {
+                toast.error(t('An error occurred: Incorrect email or password'));
+              }
               break;
             case 404:
               toast.error(t('An error occurred: Resource not found. Please check the URL or try again.'));
