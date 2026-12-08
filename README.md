@@ -91,6 +91,10 @@ Key variables:
 The backend API these variables point to is a separate service and is not
 part of this repository.
 
+## Documentation
+
+See the OneConnect documentation hub: https://github.com/Onibex/oneconnect-docs
+
 ---
 
 ## License

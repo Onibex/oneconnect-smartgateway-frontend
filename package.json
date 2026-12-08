@@ -7,7 +7,7 @@
   "author": "Onibex, LLC",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Onibex/oneconnect-frontend.git"
+    "url": "https://github.com/Onibex/oneconnect-smartgateway-frontend.git"
   },
   "homepage": "https://onibex.com",
   "scripts": {
